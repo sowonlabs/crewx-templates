@@ -6,6 +6,7 @@ Pages: `crewx skill crewx-app-builder quickstart`, with no `.md`.
 mkdir -p apps
 cp -R <skill>/examples/note-pad apps/note-pad
 cd apps/note-pad
+mv manifest.json.example manifest.json   # in your copy only: turns the example manifest on. Do this before the first build
 npm install --include=dev      # the screen's build tools. Never add --omit=optional (below)
 npm run build                  # crewx app build (dist/, manifest.json), then ui/index.html
 npm test                       # all passing
@@ -15,6 +16,8 @@ crewx app check note-pad                                                        
 crewx app run --dev note-pad stats --input '{"chunks":["SGVsbG8"]}'                         # data.receipt.outcome: "succeeded", data.result: {"words":1,"characters":5}
 crewx app dev note-pad                                                                      # opens the dev tab (a person's step). File reads there answer FILES_UNAVAILABLE: see below
 ```
+
+The example ships its manifest as `manifest.json.example`, so that CrewX does not take the skill folder for an App. Rename it to `manifest.json` in your copy under `apps/`, never inside the skill folder. Do it before the first build: a build that finds no `manifest.json` creates one without `icon`.
 
 Run this from your workspace root, the folder that contains `apps/`. `<skill>` is the folder of this skill; an agent finds it from the `SKILL.md` path in its skill list. Copy the example, not a sibling App, and never a `dist/` or a generated `ui/index.html`: the build writes those. `check`, `run --dev` and `dev` ask a CrewX server about the App, so its folder must be inside the workspace that server has registered. From a git worktree or a copy elsewhere they may answer `NOT_FOUND` (exit 6) if the folder is outside the registered workspace. That does not mean the App is broken: verify the id and the workspace, do what needs no server and mark the rest unverified ([SKILL.md](SKILL.md#if-a-command-stops-you)). `--include=dev` installs the build tools even where `NODE_ENV=production`. Apps are found under `apps/<name>/`, and `check`, `run --dev` and `dev` only look there. `npm run build` runs `crewx app build`, so `crewx` must be on your `PATH`.
 
@@ -29,7 +32,7 @@ In a conversation, type and press Save: "Saved." appears and the file holds your
 ```text
 note-pad/
 ├── server.ts               the backend: `stats`, a computation only. The build needs this file. The document is not stored here
-├── manifest.json           the manifest: name, version, icon, size, outside connections. No `actions`. `crewx app build` creates it
+├── manifest.json           the manifest: name, version, icon, size, outside connections. No `actions`. In the skill folder it is `manifest.json.example`
 ├── icon.svg                the App's picture on its tile in the drawer, named by `icon` in manifest.json. Draw your own
 ├── dist/                   crewx app build output: server.mjs, main.mjs and tools.json. Commit it
 ├── SKILL.md                the App's manual for agents
@@ -146,7 +149,7 @@ if (typeof document !== 'undefined') {
 
 ### `manifest.json`
 
-The example ships this file. `crewx app build` creates it when it is missing, and removes `_meta["dev.crewx"].actions` from it on every run. The rest is yours to edit. The build keeps `icon`, but it never writes it: a `manifest.json` that the build creates has no `icon` key.
+The example ships this file as `manifest.json.example`; your copy renames it to `manifest.json` (see the top of this page). `crewx app build` creates it when it is missing, and removes `_meta["dev.crewx"].actions` from it on every run. The rest is yours to edit. The build keeps `icon`, but it never writes it: a `manifest.json` that the build creates has no `icon` key.
 
 ```json
 {

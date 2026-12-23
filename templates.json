@@ -263,7 +263,7 @@
       "displayName": "CrewX App Builder",
       "type": "skill",
       "description": "Guide for creating, changing and documenting CrewX Apps: a server.ts backend, a one-file screen, manifest.json and a SKILL.md manual for agents",
-      "version": "0.19.0",
+      "version": "0.19.1",
       "path": "crewx-app-builder",
       "author": "SowonLabs",
       "tags": ["skill", "crewx-app", "app-builder", "mcp-apps", "documentation"],
