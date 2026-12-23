@@ -1,0 +1,17 @@
+{
+  "name": "note-pad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal document App: opens and saves one document through the host's file tools, with an official MCP Apps SDK screen.",
+  "scripts": {
+    "build": "crewx app build && node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "esbuild": "0.27.7",
+    "zod": "3.25.76"
+  }
+}

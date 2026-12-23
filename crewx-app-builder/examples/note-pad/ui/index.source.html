@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Note pad</title>
+  <style>
+    body { margin: 12px; display: flex; flex-direction: column; height: calc(100vh - 24px); font: 14px/1.5 system-ui, sans-serif; color: #1f2937; }
+    textarea { flex: 1; min-height: 0; padding: 8px; font: 13px/1.5 ui-monospace, monospace; resize: none; }
+    .row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    #message { color: #4b5563; }
+    #message.error { color: #b91c1c; }
+    #message.agent { color: #1d4ed8; }
+    .head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: #4b5563; }
+    #file { font-weight: 600; color: #1f2937; }
+  </style>
+</head>
+<body>
+  <div class="head"><span id="file"></span><span id="stats"></span></div>
+  <textarea id="text" aria-label="Note" spellcheck="false" disabled></textarea>
+  <!-- <form> submission is blocked in the CrewX screen sandbox. Use button clicks. -->
+  <div class="row">
+    <button id="save" type="button" disabled>Save</button>
+    <button id="reload" type="button" disabled>Reload</button>
+    <span id="message" role="status"></span>
+  </div>
+  <!-- npm run build inlines the SDK and app.js here -->
+  <script data-app></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "manifest_version": "0.3",
+  "name": "note-pad",
+  "display_name": "Note pad",
+  "version": "0.1.0",
+  "description": "Shared note kept in the document docs/apps/note-pad/note.md: read it, add to it or rewrite it. The person edits it on screen.",
+  "icon": "icon.svg",
+  "_meta": {
+    "dev.crewx": {
+      "definitionVersion": 1,
+      "entry": "ui/index.html",
+      "surfaces": [
+        "inline",
+        "panel"
+      ],
+      "size": {
+        "height": 420
+      },
+      "stateProjection": {
+        "allow": []
+      }
+    }
+  }
+}
