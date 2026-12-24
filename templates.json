@@ -275,6 +275,24 @@
         "Desktop, phone and shared-link behavior reference",
         "Build, check and real-screen verification steps"
       ]
+    },
+    {
+      "name": "ego-browser",
+      "displayName": "Ego Browser Skill",
+      "type": "skill",
+      "description": "Control the ego lite browser from an agent: isolated task spaces that reuse your sign-ins, for browsing, forms, screenshots and web app testing",
+      "version": "1.2.6",
+      "path": "ego-browser",
+      "author": "CitroLabs",
+      "tags": ["skill", "browser", "automation", "ego-lite", "testing", "screenshot"],
+      "crewxVersion": ">=0.7.0",
+      "features": [
+        "Works in isolated task spaces without disturbing your own browser windows",
+        "Reuses your existing sign-ins for sites that need a login",
+        "Page snapshots, clicks, form filling, file upload and screenshots",
+        "Hands control to you for logins and captchas, then resumes when you confirm",
+        "Install guide and script for the ego lite app (macOS)"
+      ]
     }
   ]
 }
