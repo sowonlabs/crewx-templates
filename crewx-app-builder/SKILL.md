@@ -2,7 +2,7 @@
 name: crewx-app-builder
 description: "Use when creating, changing or documenting a CrewX App: a folder under apps/ with a server.ts backend, a one-file screen, manifest.json and a SKILL.md manual for agents. Start from the closest reference App in the public sowonai/crewx-apps repo, or else the working note-pad example, then build, check and look at the real screen."
 metadata:
-  version: 0.19.0
+  version: 0.19.1
 ---
 
 # CrewX App Builder
@@ -17,7 +17,7 @@ Read the pages below with `crewx skill crewx-app-builder <page>`, with no `.md`:
 
 | You want | Do this |
 |---|---|
-| A new App | First look in [References](references.md) for the closest App in the public `sowonai/crewx-apps` repository, and copy it with the copy procedure there. If none is close, or the repository cannot be reached, copy the example, `<skill>/examples/note-pad`. Then follow the path below. `<skill>` is the folder of this file. Never copy `dist/` or a generated `ui/index.html`, and don't take a `build.mjs` from any other App, including one in your workspace: it may be an older setup |
+| A new App | First look in [References](references.md) for the closest App in the public `sowonai/crewx-apps` repository, and copy it with the copy procedure there. If none is close, or the repository cannot be reached, copy the example, `<skill>/examples/note-pad`, and in the copy only, rename `manifest.json.example` to `manifest.json` before the first build. Then follow the path below. `<skill>` is the folder of this file. Never copy `dist/` or a generated `ui/index.html`, and don't take a `build.mjs` from any other App, including one in your workspace: it may be an older setup |
 | To change an App that exists | Keep the route its manual states (direct file edits, or named actions). Read the manual (`crewx app usage <appId>`, or its `SKILL.md`), change what you were asked, rebuild if `server.ts` changed, verify in proportion to the change ([Verify](verify.md#how-much-to-verify)). Don't convert it to the example's design |
 | Only its description or manual | [Make it usable by agents](agents.md#describe-the-app-three-texts-three-jobs), then the documentation checks in [Verify](verify.md#how-much-to-verify). No screen work is needed |
 | The App's documents should be shareable by a link | [Make an App that can be shared](share.md): markdown files, a view mode, a share button |
@@ -35,7 +35,7 @@ Run from the workspace root, the folder that contains `apps/`. Write the source 
 
 | # | Do | You should see |
 |---|---|---|
-| 1 | From a reference App: copy and rename it as [References](references.md#copy-it) says, then `cd apps/<name> && npm install --include=dev`. Otherwise: `cp -R <skill>/examples/note-pad apps/<name> && cd apps/<name> && npm install --include=dev` | An install with no error |
+| 1 | From a reference App: copy and rename it as [References](references.md#copy-it) says, then `cd apps/<name> && npm install --include=dev`. Otherwise: `cp -R <skill>/examples/note-pad apps/<name> && cd apps/<name> && mv manifest.json.example manifest.json && npm install --include=dev` | An install with no error |
 | 2 | Write three sentences: the data, what the screen shows, and the tasks users will ask an agent to do. Choose the agent's route for each task: [Agents](agents.md#choose-the-agents-route-per-task) | |
 | 3 | Rename and edit `server.ts`, the screen, `icon.svg` and `package.json`: [Quickstart](quickstart.md#make-it-yours) | |
 | 4 | Write the descriptions (`manifest.json` and `definition`) and the manual (`SKILL.md`): [Make it usable by agents](agents.md#describe-the-app-three-texts-three-jobs) | |
